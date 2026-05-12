@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Shine Auto Detailing | eliteshineautodetailing.com</title>
+  <style>
+    :root {
+      --navy:#041326;
+      --blue:#0057ff;
+      --cyan:#28d7ff;
+      --white:#ffffff;
+      --text:#102033;
+      --muted:#5f7186;
+      --light:#f5fbff;
+      --border:#d8ecf8;
+      --radius:24px;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height:1.6;
+    }
+
+    .top-bar {
+      background:linear-gradient(90deg,var(--cyan),var(--blue));
+      text-align:center;
+      padding:10px 16px;
+      font-weight:800;
+    }
+
+    nav {
+      position:sticky;
+      top:0;
+      z-index:10;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 7%;
+      background:rgba(4,19,38,.92);
+      border-bottom:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(14px);
+    }
+
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:white;
+      text-decoration:none;
+    }
+
+    .logo-mark {
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--cyan),var(--blue));
+      font-weight:900;
+    }
+
+    .logo strong {
+      display:block;
+      font-size:1.2rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      line-height:1;
+    }
+
+    .logo span:last-child {
+      color:#bdefff;
+      font-size:.78rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+
+    .nav-links {
+      display:flex;
+      gap:24px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a {
+      color:#dff8ff;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .nav-links .nav-cta {
+      color:var(--navy);
+      background:white;
+      padding:10px 16px;
+      border-radius:999px;
+    }
+
+    .hero {
+      min-height:82vh;
+      padding:90px 7%;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:44px;
+      align-items:center;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(40,215,255,.22), transparent 31%),
+        radial-gradient(circle at 88% 52%, rgba(0,87,255,.36), transparent 34%),
+        linear-gradient(135deg,#031020 0%,#063368 56%,#00122a 100%);
+    }
+
+    .eyebrow {
+      color:#bdefff;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-weight:800;
+      margin-bottom:18px;
+    }
+
+    h1 {
+      font-size:clamp(3rem,7vw,6rem);
+      line-height:.9;
+      text-transform:uppercase;
+      margin-bottom:24px;
+    }
+
+    h1 span { color:var(--cyan); display:block; }
+
+    .hero p {
+      color:#d5edf8;
+      font-size:1.15rem;
+      max-width:650px;
+      margin-bottom:28px;
+    }
+
+    .button {
+      display:inline-block;
+      text-decoration:none;
+      border-radius:999px;
+      padding:14px 22px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      background:linear-gradient(90deg,var(--cyan),var(--blue));
+      color:white;
+      margin:0 10px 10px 0;
+    }
+
+    .button.secondary {
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.32);
+    }
+
+    .hero-card {
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:34px;
+      padding:34px;
+      box-shadow:0 28px 80px rgba(0,0,0,.35);
+    }
+
+    .car-window {
+      min-height:230px;
+      border-radius:28px;
+      display:grid;
+      place-items:center;
+      font-size:4.3rem;
+      margin-bottom:24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.04)),
+        radial-gradient(circle at 55% 64%, rgba(40,215,255,.50), transparent 35%);
+      border:1px solid rgba(255,255,255,.15);
+    }
+
+    .hero-card h2 {
+      color:var(--cyan);
+      text-transform:uppercase;
+      letter-spacing:2px;
+      margin-bottom:10px;
+    }
+
+    .stats {
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+
+    .stat {
+      padding:14px;
+      border-radius:18px;
+      text-align:center;
+      background:rgba(0,0,0,.2);
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .stat strong {
+      display:block;
+      color:var(--cyan);
+      font-size:1.35rem;
+    }
+
+    section { padding:80px 7%; }
+    .light { background:var(--light); color:var(--text); }
+
+    .section-heading {
+      text-align:center;
+      max-width:820px;
+      margin:0 auto 44px;
+    }
+
+    .section-heading h2 {
+      font-size:clamp(2.2rem,4vw,3.4rem);
+      line-height:1;
+      text-transform:uppercase;
+      margin-bottom:14px;
+    }
+
+    .section-heading p { color:var(--muted); font-size:1.08rem; }
+
+    .packages {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .package {
+      position:relative;
+      overflow:hidden;
+      background:white;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:32px;
+      box-shadow:0 16px 34px rgba(0,58,112,.1);
+    }
+
+    .package::before {
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:8px;
+      background:linear-gradient(90deg,var(--cyan),var(--blue));
+    }
+
+    .package.featured {
+      border:2px solid var(--cyan);
+      transform:translateY(-12px);
+    }
+
+    .badge {
+      display:inline-block;
+      background:var(--navy);
+      color:var(--cyan);
+      padding:7px 14px;
+      border-radius:999px;
+      font-size:.75rem;
+      text-transform:uppercase;
+      font-weight:900;
+      margin-bottom:14px;
+    }
+
+    .package h3 {
+      font-size:2rem;
+      letter-spacing:5px;
+      text-transform:uppercase;
+    }
+
+    .package .name {
+      color:var(--muted);
+      font-style:italic;
+      margin-bottom:15px;
+    }
+
+    .price {
+      color:var(--blue);
+      font-size:3rem;
+      line-height:1;
+      font-weight:950;
+      margin-bottom:14px;
+    }
+
+    .package ul {
+      list-style:none;
+      margin-top:18px;
+      padding-top:18px;
+      border-top:1px solid var(--border);
+    }
+
+    .package li {
+      padding:8px 0;
+      display:flex;
+      gap:9px;
+    }
+
+    .package li::before {
+      content:"✓";
+      color:var(--blue);
+      font-weight:900;
+    }
+
+    .note {
+      margin:34px auto 0;
+      max-width:980px;
+      background:white;
+      border:1px solid var(--border);
+      border-left:7px solid var(--cyan);
+      border-radius:18px;
+      padding:20px 24px;
+      text-align:center;
+    }
+
+    .addons {
+      background:
+        radial-gradient(circle at 12% 25%, rgba(40,215,255,.2), transparent 30%),
+        linear-gradient(135deg,#031020,#063368 62%,#041326);
+    }
+
+    .addons .section-heading p { color:#cceffc; }
+
+    .addon-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .addon {
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:22px;
+      padding:26px;
+    }
+
+    .addon h3 {
+      color:var(--cyan);
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+
+    .contact { background:var(--light); color:var(--text); }
+
+    .contact-grid {
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .contact-card, .form-card, .appointment-preview {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:32px;
+      box-shadow:0 16px 34px rgba(0,58,112,.1);
+    }
+
+    .contact-card h3, .form-card h3, .appointment-preview h3 {
+      font-size:1.7rem;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+
+    .person {
+      padding:18px 0;
+      border-top:1px solid var(--border);
+    }
+
+    .person:first-of-type { border-top:0; padding-top:0; }
+
+    .person strong {
+      display:block;
+      color:var(--blue);
+      font-size:1.12rem;
+      margin-bottom:5px;
+    }
+
+    .person p { color:#26394a; margin:3px 0; }
+
+    .contact-buttons {
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+    }
+
+    .contact-btn {
+      text-align:center;
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:999px;
+      color:white;
+      background:linear-gradient(90deg,var(--cyan),var(--blue));
+      font-weight:900;
+      font-size:.78rem;
+      text-transform:uppercase;
+    }
+
+    .contact-btn.dark { background:var(--navy); }
+
+    .schedule-alert {
+      margin-top:20px;
+      padding:18px;
+      border-radius:18px;
+      background:#eaf9ff;
+      border-left:6px solid var(--cyan);
+      color:#26394a;
+    }
+
+    form { display:grid; gap:14px; }
+
+    input, select, textarea {
+      width:100%;
+      padding:15px 16px;
+      border:1px solid #c9ddea;
+      border-radius:14px;
+      background:#f8fdff;
+      font:inherit;
+      color:var(--text);
+      outline-color:var(--cyan);
+    }
+
+    textarea { min-height:130px; resize:vertical; }
+
+    .booking-row, .booking-actions {
+      display:grid;
+      gap:12px;
+    }
+
+    .booking-row { grid-template-columns:1fr 1fr; }
+    .booking-actions { grid-template-columns:repeat(2,1fr); }
+
+    button, .action-link {
+      border:0;
+      cursor:pointer;
+      min-height:52px;
+      padding:15px 18px;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--cyan),var(--blue));
+      color:white;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      font-size:.9rem;
+      text-align:center;
+      text-decoration:none;
+      display:grid;
+      place-items:center;
+      line-height:1.2;
+    }
+
+    .dark-btn { background:var(--navy); }
+
+    .form-help {
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .appointment-preview {
+      margin-top:24px;
+      display:none;
+      border:2px solid var(--cyan);
+    }
+
+    .preview-message {
+      min-height:220px;
+      background:#f8fdff;
+      margin-top:12px;
+    }
+
+    .preview-actions {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .success-box {
+      display:none;
+      margin-top:14px;
+      padding:16px;
+      border-radius:18px;
+      background:#eaf9ff;
+      color:#26394a;
+      border-left:6px solid var(--cyan);
+    }
+
+    footer {
+      background:#020a14;
+      padding:28px 7%;
+      text-align:center;
+      color:#b7d0dc;
+    }
+
+    @media (max-width:980px) {
+      nav { align-items:flex-start; flex-direction:column; gap:16px; }
+      .hero, .packages, .addon-grid, .contact-grid { grid-template-columns:1fr; }
+      .package.featured { transform:none; }
+      .stats, .booking-row, .booking-actions, .preview-actions, .contact-buttons { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">Book now — request, text/email, and add to calendar from one form</div>
+
+  <nav>
+    <a class="logo" href="#">
+      <span class="logo-mark">ES</span>
+      <span>
+        <strong>Elite Shine</strong>
+        <span>Auto Detailing</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#packages">Packages</a>
+      <a href="#addons">Add-Ons</a>
+      <a class="nav-cta" href="#contact">Book Now</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Premium mobile detailing</div>
+      <h1>Elite Shine <span>Auto Detailing</span></h1>
+      <p>Clean exterior finishes, fresh interiors, and detail packages built for everyday drivers who want their car looking sharp again.</p><p style="font-weight:900;color:#28d7ff;">eliteshineautodetailing.com</p>
+      <a class="button" href="#contact">Book Your Detail</a>
+      <a class="button secondary" href="#packages">See Pricing</a>
+    </div>
+
+    <div class="hero-card">
+      <div class="car-window">🚘</div>
+      <h2>Fresh, polished, ready to drive</h2>
+      <p>Basic, Standard, and Premium packages with a cleaner calendar-ready booking process.</p>
+      <div class="stats">
+        <div class="stat"><strong>$70+</strong>Starting price</div>
+        <div class="stat"><strong>3</strong>Packages</div>
+        <div class="stat"><strong>4 hrs</strong>Possible detail time</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="packages" class="light">
+    <div class="section-heading">
+      <h2>Choose Your Detail</h2>
+      <p>Simple pricing with clear services for every level of clean.</p>
+    </div>
+
+    <div class="packages">
+      <article class="package">
+        <h3>Basic</h3>
+        <p class="name">“Quick Refresh”</p>
+        <div class="price">$70</div>
+        <p>Perfect for a fast clean-up.</p>
+        <ul>
+          <li>Exterior hand wash & dry</li>
+          <li>Tire & wheel cleaning</li>
+          <li>Interior vacuum</li>
+          <li>Window cleaning inside & out</li>
+        </ul>
+      </article>
+
+      <article class="package featured">
+        <span class="badge">Most Popular</span>
+        <h3>Standard</h3>
+        <p class="name">“Full Clean”</p>
+        <div class="price">$100</div>
+        <p>A deeper clean inside and out.</p>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>Interior wipe-down</li>
+          <li>Dash, doors, and console cleaning</li>
+          <li>Seat cleaning, cloth or leather</li>
+          <li>Tire shine</li>
+          <li>Door jamb cleaning</li>
+        </ul>
+      </article>
+
+      <article class="package">
+        <h3>Premium</h3>
+        <p class="name">“Showroom Restoration”</p>
+        <div class="price">$140</div>
+        <p>The best option for a full refresh and protected finish.</p>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Full interior deep clean</li>
+          <li>Leather cleaning & conditioning</li>
+          <li>Clay bar paint treatment</li>
+          <li>Engine bay clean</li>
+          <li>Touchless SIO2 Ceramic Sealant</li>
+          <li>Buff whole car, coming soon</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="note">Tips are greatly appreciated. One detail may take as long as 4 hours, so please schedule accordingly.</div>
+  </section>
+
+  <section id="addons" class="addons">
+    <div class="section-heading">
+      <h2>Add-Ons</h2>
+      <p>Upgrade your appointment with extra services for specific problem areas.</p>
+    </div>
+
+    <div class="addon-grid">
+      <div class="addon"><h3>Pet Hair Removal</h3><p>Extra interior attention for seats, carpets, and floor mats.</p></div>
+      <div class="addon"><h3>Headlight Restoration</h3><p>Helps improve cloudy headlights for a cleaner exterior look.</p></div>
+      <div class="addon"><h3>Odor Treatment</h3><p>Freshens the cabin and helps reduce unwanted smells.</p></div>
+      <div class="addon"><h3>Stain Extraction</h3><p>Targets stained areas on carpets, mats, and seats.</p></div>
+      <div class="addon"><h3>Glass Rain Repellent</h3><p>Adds water-beading protection to exterior glass.</p></div>
+      <div class="addon"><h3>Engine Bay Touch-Up</h3><p>A clean finishing touch for a more complete detail.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section-heading">
+      <h2>Book Now</h2>
+      <p>Fill out the form, then submit to create the appointment message and calendar event.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Contact Us</h3><p style="margin-bottom:16px;color:#0057ff;font-weight:900;">eliteshineautodetailing.com</p>
+
+        <div class="person">
+          <strong>Ryne Nelson</strong>
+          <p>+1 (224) 523-5544</p>
+          <p>rynenelson05@gmail.com</p>
+          <div class="contact-buttons">
+            <a class="contact-btn" href="tel:+12245235544">Call</a>
+            <a class="contact-btn" href="sms:+12245235544">Text</a>
+            <a class="contact-btn dark" href="mailto:rynenelson05@gmail.com">Email</a>
+          </div>
+        </div>
+
+        <div class="person">
+          <strong>Nathan Lapitan</strong>
+          <p>+1 (630) 380-1012</p>
+          <p>nathanlapitan11@gmail.com</p>
+          <div class="contact-buttons">
+            <a class="contact-btn" href="tel:+16303801012">Call</a>
+            <a class="contact-btn" href="sms:+16303801012">Text</a>
+            <a class="contact-btn dark" href="mailto:nathanlapitan11@gmail.com">Email</a>
+          </div>
+        </div>
+
+        <div class="schedule-alert">
+          A website file cannot silently add events to someone’s calendar without their permission. This version creates a calendar file automatically and opens a pre-filled Google Calendar event so the user can save it.
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Appointment Request</h3>
+
+        <form id="bookingForm" novalidate>
+          <input type="text" id="clientName" placeholder="Customer name" />
+          <input type="tel" id="clientPhone" placeholder="Customer phone number" />
+          <input type="email" id="clientEmail" placeholder="Customer email, optional" />
+          <input type="text" id="vehicle" placeholder="Vehicle make/model/year" />
+
+          <select id="packageChoice">
+            <option value="">Choose a package</option>
+            <option>Basic — Quick Refresh ($70)</option>
+            <option>Standard — Full Clean ($100)</option>
+            <option>Premium — Showroom Restoration ($140)</option>
+          </select>
+
+          <div class="booking-row">
+            <input type="date" id="dateChoice" />
+            <input type="time" id="timeChoice" />
+          </div>
+
+          <input type="text" id="location" placeholder="Appointment location/address, optional" />
+
+          <select id="sendTo">
+            <option value="12245235544">Send request to Ryne</option>
+            <option value="16303801012">Send request to Nathan</option>
+          </select>
+
+          <select id="contactMethod">
+            <option value="">Preferred customer contact method</option>
+            <option>Text</option>
+            <option>Call</option>
+            <option>Email</option>
+          </select>
+
+          <textarea id="extraNotes" placeholder="Add-ons, vehicle condition, or extra notes"></textarea>
+
+          <div class="booking-actions">
+            <button type="button" onclick="submitAppointment()">Submit + Add to Calendar</button>
+            <button type="button" class="dark-btn" onclick="emailAppointment()">Email Request</button>
+            <button type="button" onclick="textAppointment()">Text Request</button>
+            <button type="button" class="dark-btn" onclick="downloadCalendarFile()">Download Calendar File</button>
+          </div>
+
+          <p class="form-help">
+            “Submit + Add to Calendar” creates the appointment message, downloads a calendar file, and opens Google Calendar with the event already filled in.
+          </p>
+        </form>
+
+        <div id="successBox" class="success-box"></div>
+
+        <div id="appointmentPreview" class="appointment-preview">
+          <h3>Appointment Message</h3>
+          <p>Copy this if the text or email app does not open:</p>
+          <textarea id="previewMessage" class="preview-message" readonly></textarea>
+
+          <div class="preview-actions">
+            <button type="button" class="dark-btn" onclick="copyMessage()">Copy Message</button>
+            <button type="button" onclick="openGoogleCalendar()">Open Google Calendar</button>
+            <button type="button" class="dark-btn" onclick="downloadCalendarFile()">Download Calendar File</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Elite Shine Auto Detailing · eliteshineautodetailing.com · Premium care, clean finish, and fresh results.</footer>
+
+  <script>
+    const emails = "rynenelson05@gmail.com,nathanlapitan11@gmail.com";
+
+    function valueOf(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+
+    function validateBooking() {
+      const required = [
+        ["clientName", "customer name"],
+        ["clientPhone", "customer phone"],
+        ["vehicle", "vehicle"],
+        ["packageChoice", "package"],
+        ["dateChoice", "date"],
+        ["timeChoice", "time"],
+        ["contactMethod", "preferred contact method"]
+      ];
+
+      const missing = [];
+
+      required.forEach(([id, label]) => {
+        const el = document.getElementById(id);
+        if (!el || !el.value.trim()) {
+          missing.push(label);
+          if (el) el.style.borderColor = "#0057ff";
+        } else {
+          el.style.borderColor = "#c9ddea";
+        }
+      });
+
+      if (missing.length) {
+        alert("Please fill out: " + missing.join(", ") + ".");
+        return false;
+      }
+
+      return true;
+    }
+
+    function getPrice() {
+      const p = valueOf("packageChoice");
+      if (p.includes("$70")) return "$70";
+      if (p.includes("$100")) return "$100";
+      if (p.includes("$140")) return "$140";
+      return "";
+    }
+
+    function startDate() {
+      return new Date(valueOf("dateChoice") + "T" + valueOf("timeChoice"));
+    }
+
+    function endDate() {
+      return new Date(startDate().getTime() + 4 * 60 * 60 * 1000);
+    }
+
+    function calendarFormat(date) {
+      return date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    }
+
+    function eventTitle() {
+      return "Elite Shine Auto Detailing — " + valueOf("clientName");
+    }
+
+    function appointmentMessage(includeCalendarLink = true) {
+      const start = startDate();
+      const end = endDate();
+      const startTime = start.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      const endTime = end.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+      let message =
+        "ELITE SHINE AUTO DETAILING — APPOINTMENT REQUEST\n" +
+        "Website: eliteshineautodetailing.com\n\n" +
+        "Customer: " + valueOf("clientName") + "\n" +
+        "Phone: " + valueOf("clientPhone") + "\n" +
+        "Email: " + (valueOf("clientEmail") || "Not provided") + "\n" +
+        "Vehicle: " + valueOf("vehicle") + "\n\n" +
+        "Package: " + valueOf("packageChoice") + "\n" +
+        "Estimated Price: " + getPrice() + "\n" +
+        "Requested Date: " + valueOf("dateChoice") + "\n" +
+        "Requested Time: " + startTime + " - " + endTime + "\n" +
+        "Location: " + (valueOf("location") || "Not provided") + "\n" +
+        "Preferred Contact: " + valueOf("contactMethod") + "\n\n" +
+        "Add-ons / Notes:\n" + (valueOf("extraNotes") || "None") + "\n\n" +
+        "Status: Waiting for confirmation.";
+
+      if (includeCalendarLink) {
+        message += "\n\nAdd to Google Calendar:\n" + googleCalendarUrl();
+      }
+
+      message += "\n\nPlease reply to confirm availability.";
+      return message;
+    }
+
+    function googleCalendarUrl() {
+      const start = startDate();
+      const end = endDate();
+      const dates = calendarFormat(start) + "/" + calendarFormat(end);
+      const details = encodeURIComponent(appointmentMessage(false));
+      const location = encodeURIComponent(valueOf("location") || "Appointment location TBD");
+
+      return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + encodeURIComponent(eventTitle()) +
+        "&dates=" + dates +
+        "&details=" + details +
+        "&location=" + location;
+    }
+
+    function showPreview() {
+      const preview = document.getElementById("appointmentPreview");
+      const box = document.getElementById("previewMessage");
+      const message = appointmentMessage(true);
+
+      box.value = message;
+      preview.style.display = "block";
+
+      return message;
+    }
+
+    function smsUrl(number, message) {
+      const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+      const divider = isApple ? "&" : "?";
+      return "sms:+" + number + divider + "body=" + encodeURIComponent(message);
+    }
+
+    function downloadCalendarFile() {
+      if (!validateBooking()) return;
+
+      const start = startDate();
+      const end = endDate();
+      const description = appointmentMessage(false).replace(/\n/g, "\\n");
+
+      const ics =
+        "BEGIN:VCALENDAR\n" +
+        "VERSION:2.0\n" +
+        "PRODID:-//Elite Shine Auto Detailing//Booking//EN\n" +
+        "BEGIN:VEVENT\n" +
+        "UID:" + Date.now() + "@elite-shine-detailing\n" +
+        "DTSTAMP:" + calendarFormat(new Date()) + "\n" +
+        "DTSTART:" + calendarFormat(start) + "\n" +
+        "DTEND:" + calendarFormat(end) + "\n" +
+        "SUMMARY:" + eventTitle() + "\n" +
+        "LOCATION:" + (valueOf("location") || "Appointment location TBD") + "\n" +
+        "DESCRIPTION:" + description + "\n" +
+        "END:VEVENT\n" +
+        "END:VCALENDAR";
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "elite-shine-appointment.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function openGoogleCalendar() {
+      if (!validateBooking()) return;
+      showPreview();
+      window.open(googleCalendarUrl(), "_blank");
+    }
+
+    function submitAppointment() {
+      if (!validateBooking()) return;
+
+      const message = showPreview();
+      downloadCalendarFile();
+
+      const success = document.getElementById("successBox");
+      success.style.display = "block";
+      success.innerHTML =
+        "<strong>Appointment created.</strong><br>" +
+        "A calendar file was downloaded. Google Calendar will open next so you can press Save. The appointment message is also ready below.";
+
+      setTimeout(() => {
+        window.open(googleCalendarUrl(), "_blank");
+      }, 400);
+    }
+
+    function textAppointment() {
+      if (!validateBooking()) return;
+      const message = showPreview();
+      const number = valueOf("sendTo");
+      window.location.href = smsUrl(number, message);
+    }
+
+    function emailAppointment() {
+      if (!validateBooking()) return;
+      const message = showPreview();
+      const subject = encodeURIComponent("Elite Shine Appointment Request — " + valueOf("clientName"));
+      window.location.href = "mailto:" + emails + "?subject=" + subject + "&body=" + encodeURIComponent(message);
+    }
+
+    function copyMessage() {
+      if (!validateBooking()) return;
+      const message = showPreview();
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(message).then(() => alert("Appointment message copied."));
+      } else {
+        const box = document.getElementById("previewMessage");
+        box.select();
+        document.execCommand("copy");
+        alert("Appointment message copied.");
+      }
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", e => e.preventDefault());
+  </script>
+</body>
+</html>
